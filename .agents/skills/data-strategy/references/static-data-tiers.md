@@ -20,12 +20,31 @@ export const INVALID_PASSWORDS = ['', 'wrong_password', 'SECRET_SAUCE'] as const
 Shape B, one object per scenario, for a loop that fills several fields and checks an outcome:
 
 ```typescript
+// test-data/static/auth/invalidCredentials.ts
 export const INVALID_LOGIN_ATTEMPTS = [
     {
-        description: 'valid email with wrong password',
-        email: 'test.user@example.com',
-        password: 'WrongPassword123!',
+        description: 'locked out user',
+        username: 'locked_out_user',
+        password: 'secret_sauce',
+        expectedErrors: ['locked-out'],
+    },
+    {
+        description: 'valid username with wrong password',
+        username: 'standard_user',
+        password: 'wrong_password',
         expectedErrors: ['invalid-credentials'],
+    },
+    {
+        description: 'empty username',
+        username: '',
+        password: 'secret_sauce',
+        expectedErrors: ['username-required'],
+    },
+    {
+        description: 'empty password',
+        username: 'standard_user',
+        password: '',
+        expectedErrors: ['password-required'],
     },
 ] as const;
 ```
